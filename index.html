@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calma Barbería - Reserva tu cita</title>
+  <style>
+    :root {
+      --bg-arena: #C4A484;
+      --bg-card: #FAF7F4;
+      --negro: #111111;
+      --gris: #555555;
+      --borde: #E2D6C9;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background-color: var(--bg-arena);
+      color: var(--negro);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    .header {
+      text-align: center;
+      background: var(--bg-arena);
+      margin: -24px -20px 20px -20px;
+      padding: 28px 20px;
+      border-radius: 16px 16px 0 0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 2.3rem;
+      letter-spacing: 3px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .header p {
+      margin: 4px 0 0 0;
+      font-size: 1.05rem;
+      letter-spacing: 4px;
+      font-weight: 600;
+    }
+    label.section-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 18px 0 8px 0;
+    }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.2s;
+    }
+    .service-item input { accent-color: var(--negro); width: 18px; height: 18px; }
+    .service-info { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .service-price { font-weight: 700; }
+    .total-box {
+      background: #EFE7DE;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    input[type="text"], input[type="tel"], input[type="date"], select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--gris);
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+    .payment-box {
+      background: #111111;
+      color: #FAF7F4;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .payment-box strong { color: var(--bg-arena); }
+    .copy-btn {
+      background: var(--bg-arena);
+      color: var(--negro);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .file-upload {
+      border: 2px dashed var(--bg-arena);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      background: #fff;
+      margin-top: 10px;
+    }
+    button.submit-btn {
+      width: 100%;
+      background: var(--negro);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 18px;
+      letter-spacing: 0.5px;
+    }
+    button.submit-btn:disabled { background: #777; }
+    #mensaje { text-align: center; font-weight: 600; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>CALMA</h1>
+    <p>BARBERÍA</p>
+  </div>
+
+  <form id="reservaForm">
+    <label class="section-title">1. Elige tus servicios</label>
+    
+    <label class="service-item">
+      <div class="service-info">
+        <input type="checkbox" class="srv" data-name="Corte" data-price="20000" checked>
+        <span>Corte</span>
+      </div>
+      <span class="service-price">$20.000</span>
+    </label>
+
+    <label class="service-item">
+      <div class="service-info">
+        <input type="checkbox" class="srv" data-name="Barba" data-price="9000">
+        <span>Barba</span>
+      </div>
+      <span class="service-price">$9.000</span>
+    </label>
+
+    <label class="service-item">
+      <div class="service-info">
+        <input type="checkbox" class="srv" data-name="Cejas" data-price="3000">
+        <span>Cejas</span>
+      </div>
+      <span class="service-price">$3.000</span>
+    </label>
+
+    <div class="total-box">
+      <span>Total: <span id="totalText">$20.000</span></span>
+      <span>Anticipo fijo: <span id="anticipoText">$5.000</span></span>
+    </div>
+
+    <label class="section-title">2. Tus datos y horario</label>
+    <input type="text" id="cliente" placeholder="Tu nombre completo" required>
+    <input type="tel" id="whatsapp" placeholder="Tu número de WhatsApp" required>
+    
+    <div class="row">
+      <div>
+        <input type="date" id="fecha" required>
+      </div>
+      <div>
+        <select id="hora" required>
+          <option value="">Hora...</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>01:00 PM</option>
+          <option>02:00 PM</option>
+          <option>03:00 PM</option>
+          <option>04:00 PM</option>
+          <option>05:00 PM</option>
+          <option>06:00 PM</option>
+          <option>07:00 PM</option>
+          <option>08:00 PM</option>
+        </select>
+      </div>
+    </div>
+    <div class="helper-text">* Atendemos de lunes a sábado (domingos cerrado).</div>
+
+    <label class="section-title">3. Anticipo de $5.000 para reservar</label>
+    <div class="payment-box">
+      Para asegurar tu cupo, transfiere <strong>$5.000</strong> (se descuentan del total en la barbería) a:<br>
+      <strong id="cuentaTexto">Nequi / Llave: 300 000 0000</strong><br>
+      <button type="button" class="copy-btn" onclick="copiarCuenta()">Copiar número</button>
+    </div>
+
+    <div class="file-upload">
+      <label for="comprobante" style="font-weight:600; display:block; margin-bottom:6px;">Sube el pantallazo de los $5.000 *</label>
+      <input type="file" id="comprobante" accept="image/*" required>
+    </div>
+
+    <button type="submit" class="submit-btn" id="btnEnviar">RESERVAR CITA</button>
+    <div id="mensaje"></div>
+  </form>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuql5CsvglFUA68LekUe1IRgR-jAlwlRX1V5KutdP4___NFGZRqZEaxxDM7-Mzdj_cEQ/exec";
+  const NUMERO_PAGO = "@3184376070";
+  const ANTICIPO_FIJO = 5000;
+
+  document.getElementById("cuentaTexto").innerText = "Nequi / Llave: " + NUMERO_PAGO;
+
+  function copiarCuenta() {
+    navigator.clipboard.writeText(NUMERO_PAGO);
+    alert("Número copiado: " + NUMERO_PAGO);
+  }
+
+  const checkboxes = document.querySelectorAll('.srv');
+  function actualizarTotales() {
+    let total = 0;
+    checkboxes.forEach(cb => {
+      if (cb.checked) total += parseInt(cb.dataset.price);
+    });
+    document.getElementById('totalText').innerText = "$" + total.toLocaleString('es-CO');
+    document.getElementById('anticipoText').innerText = "$" + ANTICIPO_FIJO.toLocaleString('es-CO');
+  }
+  checkboxes.forEach(cb => cb.addEventListener('change', actualizarTotales));
+
+  const inputFecha = document.getElementById('fecha');
+  inputFecha.min = new Date().toISOString().split("T")[0];
+
+  inputFecha.addEventListener('change', function() {
+    if (!this.value) return;
+    const partes = this.value.split('-');
+    const fechaSeleccionada = new Date(partes[0], partes[1] - 1, partes[2]);
+    if (fechaSeleccionada.getDay() === 0) {
+      alert("Los domingos no hay servicio en Calma Barbería. Por favor elige un día de lunes a sábado.");
+      this.value = "";
+    }
+  });
+
+  document.getElementById('reservaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const seleccionados = Array.from(checkboxes).filter(cb => cb.checked);
+    if (seleccionados.length === 0) {
+      alert("Selecciona al menos un servicio.");
+      return;
+    }
+
+    const btn = document.getElementById('btnEnviar');
+    const msg = document.getElementById('mensaje');
+    btn.disabled = true;
+    btn.innerText = "Subiendo comprobante...";
+    msg.innerText = "";
+
+    const fileInput = document.getElementById('comprobante');
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function() {
+      const serviciosStr = seleccionados.map(cb => cb.dataset.name).join(" + ");
+      const totalVal = seleccionados.reduce((acc, cb) => acc + parseInt(cb.dataset.price), 0);
+
+      const payload = {
+        cliente: document.getElementById('cliente').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        servicios: serviciosStr,
+        total: "$" + totalVal.toLocaleString('es-CO'),
+        fechaCita: document.getElementById('fecha').value,
+        horaCita: document.getElementById('hora').value,
+        imagenBase64: reader.result,
+        nombreArchivo: file.name
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "ok") {
+          msg.style.color = "green";
+          msg.innerText = "✅ ¡Cita enviada! Te confirmaremos por WhatsApp.";
+          document.getElementById('reservaForm').reset();
+          actualizarTotales();
+        } else {
+          throw new Error(data.message);
+        }
+      })
+      .catch(err => {
+        msg.style.color = "red";
+        msg.innerText = "❌ Error al enviar. Intenta de nuevo.";
+        console.error(err);
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.innerText = "RESERVAR CITA";
+      });
+    };
+
+    reader.readAsDataURL(file);
+  });
+</script>
