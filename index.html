@@ -11,6 +11,7 @@
       --negro: #111111;
       --gris: #555555;
       --borde: #E2D6C9;
+      --verde-wa: #25D366;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
@@ -120,6 +121,16 @@
       margin-top: 10px;
       font-size: 0.85rem;
     }
+    .policy-box {
+      background: #FFF8E7;
+      border: 1px solid #E6D2A8;
+      color: #4A3B22;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
     .file-upload {
       border: 2px dashed var(--bg-arena);
       padding: 14px;
@@ -142,7 +153,46 @@
       letter-spacing: 0.5px;
     }
     button.submit-btn:disabled { background: #777; }
-    #mensaje { text-align: center; font-weight: 600; margin-top: 12px; }
+    #mensajeError { text-align: center; color: #c0392b; font-weight: 600; margin-top: 12px; }
+
+    #pantallaExito {
+      display: none;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .check-icon { font-size: 3.5rem; margin-bottom: 10px; }
+    .resumen-ticket {
+      background: #EFE7DE;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: left;
+      margin: 18px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border-left: 4px solid var(--negro);
+    }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      background: var(--verde-wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .nueva-cita-btn {
+      background: transparent;
+      border: none;
+      color: var(--gris);
+      text-decoration: underline;
+      margin-top: 18px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -194,19 +244,19 @@
         <input type="date" id="fecha" required>
       </div>
       <div>
-        <select id="hora" required>
-          <option value="">Hora...</option>
-          <option>10:00 AM</option>
-          <option>11:00 AM</option>
-          <option>12:00 PM</option>
-          <option>01:00 PM</option>
-          <option>02:00 PM</option>
-          <option>03:00 PM</option>
-          <option>04:00 PM</option>
-          <option>05:00 PM</option>
-          <option>06:00 PM</option>
-          <option>07:00 PM</option>
-          <option>08:00 PM</option>
+        <select id="hora" required disabled>
+          <option value="">Elige fecha primero</option>
+          <option value="10:00 AM" data-hour="10">10:00 AM</option>
+          <option value="11:00 AM" data-hour="11">11:00 AM</option>
+          <option value="12:00 PM" data-hour="12">12:00 PM</option>
+          <option value="01:00 PM" data-hour="13">01:00 PM</option>
+          <option value="02:00 PM" data-hour="14">02:00 PM</option>
+          <option value="03:00 PM" data-hour="15">03:00 PM</option>
+          <option value="04:00 PM" data-hour="16">04:00 PM</option>
+          <option value="05:00 PM" data-hour="17">05:00 PM</option>
+          <option value="06:00 PM" data-hour="18">06:00 PM</option>
+          <option value="07:00 PM" data-hour="19">07:00 PM</option>
+          <option value="08:00 PM" data-hour="20">08:00 PM</option>
         </select>
       </div>
     </div>
@@ -215,8 +265,12 @@
     <label class="section-title">3. Anticipo de $5.000 para reservar</label>
     <div class="payment-box">
       Para asegurar tu cupo, transfiere <strong>$5.000</strong> (se descuentan del total en la barbería) a:<br>
-      <strong id="cuentaTexto">Nequi / Llave: 300 000 0000</strong><br>
-      <button type="button" class="copy-btn" onclick="copiarCuenta()">Copiar número</button>
+      <strong id="cuentaTexto">Nequi / Llave: @3184376070</strong><br>
+      <button type="button" class="copy-btn" onclick="copiarCuenta()">Copiar Llave</button>
+    </div>
+
+    <div class="policy-box">
+      ⚠️ <strong>Política de reserva:</strong> Si necesitas mover tu cita, avisa con mínimo <strong>2 horas de anticipación</strong> (máximo 1 cambio). Si no asistes o avisas tarde, pierdes el anticipo.
     </div>
 
     <div class="file-upload">
@@ -225,20 +279,39 @@
     </div>
 
     <button type="submit" class="submit-btn" id="btnEnviar">RESERVAR CITA</button>
-    <div id="mensaje"></div>
+    <div id="mensajeError"></div>
   </form>
+
+  <div id="pantallaExito">
+    <div class="check-icon">✅</div>
+    <h2 style="margin: 0 0 8px 0;">¡Solicitud de cita exitosa!</h2>
+    <p style="color: var(--gris); margin: 0; font-size: 0.95rem;">
+      Tu comprobante quedó registrado. Tu cupo se confirma una vez verifiquemos el pago de los $5.000.
+    </p>
+
+    <div class="resumen-ticket" id="resumenTicket"></div>
+
+    <a id="btnWhatsApp" href="#" target="_blank" class="wa-btn">
+      📲 Avisar por WhatsApp al barbero
+    </a>
+
+    <button type="button" class="nueva-cita-btn" onclick="location.reload()">
+      Hacer otra reserva
+    </button>
+  </div>
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuql5CsvglFUA68LekUe1IRgR-jAlwlRX1V5KutdP4___NFGZRqZEaxxDM7-Mzdj_cEQ/exec";
-  const NUMERO_PAGO = "@3184376070";
+  const SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_GOOGLE_APPS_SCRIPT";
+  const LLAVE_PAGO = "@3184376070"; 
+  const WHATSAPP_BARBERO = "573184376070";
   const ANTICIPO_FIJO = 5000;
 
-  document.getElementById("cuentaTexto").innerText = "Nequi / Llave: " + NUMERO_PAGO;
+  document.getElementById("cuentaTexto").innerText = "Nequi / Llave: " + LLAVE_PAGO;
 
   function copiarCuenta() {
-    navigator.clipboard.writeText(NUMERO_PAGO);
-    alert("Número copiado: " + NUMERO_PAGO);
+    navigator.clipboard.writeText(LLAVE_PAGO);
+    alert("Llave copiada: " + LLAVE_PAGO);
   }
 
   const checkboxes = document.querySelectorAll('.srv');
@@ -252,48 +325,129 @@
   }
   checkboxes.forEach(cb => cb.addEventListener('change', actualizarTotales));
 
+  function obtenerFechaHoyLocal() {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return anio + "-" + mes + "-" + dia;
+  }
+
   const inputFecha = document.getElementById('fecha');
-  inputFecha.min = new Date().toISOString().split("T")[0];
+  const selectHora = document.getElementById('hora');
+  const primeraOpcion = selectHora.querySelector('option');
+  inputFecha.min = obtenerFechaHoyLocal();
+
+  async function cargarDisponibilidad(fechaElegida) {
+    selectHora.disabled = true;
+    selectHora.value = "";
+    primeraOpcion.text = "Consultando horarios...";
+
+    let ocupadas = new Array();
+    try {
+      const res = await fetch(SCRIPT_URL + "?fecha=" + fechaElegida);
+      const data = await res.json();
+      if (data.status === "ok") {
+        ocupadas = data.ocupadas;
+      }
+    } catch (e) {
+      console.error("Error consultando horarios:", e);
+    }
+
+    const hoyStr = obtenerFechaHoyLocal();
+    const horaActual = new Date().getHours();
+    const opciones = selectHora.querySelectorAll('option[data-hour]');
+    let hayDisponibles = false;
+
+    opciones.forEach(opt => {
+      const horaOpcion = parseInt(opt.dataset.hour);
+      const valorHora = opt.value;
+      const yaPaso = (fechaElegida === hoyStr && horaOpcion <= horaActual);
+      const estaOcupada = ocupadas.includes(valorHora);
+
+      if (yaPaso) {
+        opt.disabled = true;
+        opt.hidden = true;
+        opt.text = valorHora;
+      } else if (estaOcupada) {
+        opt.disabled = true;
+        opt.hidden = false;
+        opt.text = valorHora + " (Ocupada)";
+      } else {
+        opt.disabled = false;
+        opt.hidden = false;
+        opt.text = valorHora;
+        hayDisponibles = true;
+      }
+    });
+
+    if (!hayDisponibles) {
+      primeraOpcion.text = "Sin cupos este día";
+      alert("No quedan horarios disponibles para esta fecha. Por favor elige otro día.");
+      inputFecha.value = "";
+    } else {
+      primeraOpcion.text = "Hora...";
+      selectHora.disabled = false;
+    }
+  }
 
   inputFecha.addEventListener('change', function() {
-    if (!this.value) return;
+    if (!this.value) {
+      selectHora.disabled = true;
+      primeraOpcion.text = "Elige fecha primero";
+      return;
+    }
     const partes = this.value.split('-');
-    const fechaSeleccionada = new Date(partes[0], partes[1] - 1, partes[2]);
+    const anio = parseInt(partes.at(0));
+    const mes = parseInt(partes.at(1)) - 1;
+    const dia = parseInt(partes.at(2));
+    const fechaSeleccionada = new Date(anio, mes, dia);
+    
     if (fechaSeleccionada.getDay() === 0) {
       alert("Los domingos no hay servicio en Calma Barbería. Por favor elige un día de lunes a sábado.");
       this.value = "";
+      selectHora.disabled = true;
+      primeraOpcion.text = "Elige fecha primero";
+      return;
     }
+    cargarDisponibilidad(this.value);
   });
 
   document.getElementById('reservaForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const seleccionados = Array.from(checkboxes).filter(cb => cb.checked);
+
     if (seleccionados.length === 0) {
       alert("Selecciona al menos un servicio.");
       return;
     }
 
     const btn = document.getElementById('btnEnviar');
-    const msg = document.getElementById('mensaje');
+    const msgError = document.getElementById('mensajeError');
     btn.disabled = true;
-    btn.innerText = "Subiendo comprobante...";
-    msg.innerText = "";
+    btn.innerText = "Registrando cita...";
+    msgError.innerText = "";
 
     const fileInput = document.getElementById('comprobante');
-    const file = fileInput.files[0];
+    const file = fileInput.files.item(0);
     const reader = new FileReader();
 
     reader.onload = function() {
+      const clienteVal = document.getElementById('cliente').value;
+      const whatsappVal = document.getElementById('whatsapp').value;
+      const fechaVal = document.getElementById('fecha').value;
+      const horaVal = document.getElementById('hora').value;
       const serviciosStr = seleccionados.map(cb => cb.dataset.name).join(" + ");
       const totalVal = seleccionados.reduce((acc, cb) => acc + parseInt(cb.dataset.price), 0);
+      const totalFormateado = "$" + totalVal.toLocaleString('es-CO');
 
       const payload = {
-        cliente: document.getElementById('cliente').value,
-        whatsapp: document.getElementById('whatsapp').value,
+        cliente: clienteVal,
+        whatsapp: whatsappVal,
         servicios: serviciosStr,
-        total: "$" + totalVal.toLocaleString('es-CO'),
-        fechaCita: document.getElementById('fecha').value,
-        horaCita: document.getElementById('hora').value,
+        total: totalFormateado,
+        fechaCita: fechaVal,
+        horaCita: horaVal,
         imagenBase64: reader.result,
         nombreArchivo: file.name
       };
@@ -305,20 +459,27 @@
       .then(res => res.json())
       .then(data => {
         if (data.status === "ok") {
-          msg.style.color = "green";
-          msg.innerText = "✅ ¡Cita enviada! Te confirmaremos por WhatsApp.";
-          document.getElementById('reservaForm').reset();
-          actualizarTotales();
+          document.getElementById('reservaForm').style.display = "none";
+          document.getElementById('pantallaExito').style.display = "block";
+
+          document.getElementById('resumenTicket').innerHTML = 
+            "<strong>Cliente:</strong> " + clienteVal + "<br>" +
+            "<strong>Fecha:</strong> " + fechaVal + " a las " + horaVal + "<br>" +
+            "<strong>Servicios:</strong> " + serviciosStr + "<br>" +
+            "<strong>Total:</strong> " + totalFormateado + " (Anticipo: $5.000)";
+
+          const textoWA = "Hola Calma Barbería, acabo de solicitar mi cita:%0A• *Nombre:* " + clienteVal + 
+            "%0A• *Fecha:* " + fechaVal + " - " + horaVal + 
+            "%0A• *Servicios:* " + serviciosStr + 
+            "%0A• Ya subí el comprobante de los $5.000 a la web.";
+          document.getElementById('btnWhatsApp').href = "https://wa.me" + WHATSAPP_BARBERO + "?text=" + textoWA;
         } else {
           throw new Error(data.message);
         }
       })
       .catch(err => {
-        msg.style.color = "red";
-        msg.innerText = "❌ Error al enviar. Intenta de nuevo.";
+        msgError.innerText = "❌ Hubo un error al enviar. Intenta de nuevo.";
         console.error(err);
-      })
-      .finally(() => {
         btn.disabled = false;
         btn.innerText = "RESERVAR CITA";
       });
@@ -327,3 +488,6 @@
     reader.readAsDataURL(file);
   });
 </script>
+
+</body>
+</html>
